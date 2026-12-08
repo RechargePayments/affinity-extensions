@@ -13,6 +13,7 @@ Reference implementations for the [Recharge Affinity Framework](./skills/affinit
 | [`rc-swap-offer/`](./rc-swap-offer/) | `rc-swap-offer` | Personalized variant-swap offer for customers on a specific subscription product |
 | [`rc-subscriptions-snake/`](./rc-subscriptions-snake/) | `rc-subscriptions-snake` | Snake mini-game that unlocks escalating subscription discounts across three levels |
 | [`rc-referral/`](./rc-referral/) | `rc-referral` | Customer's referral link with a how-it-works timeline, copy button, and WhatsApp, text, and email share links |
+| [`rc-punch-card/`](./rc-punch-card/) | `rc-punch-card` | Rewards punch card showing the customer's progress toward each milestone, driven by the rewards flow |
 
 The `skills/affinity-framework/` folder contains the Affinity Framework itself — documentation, CSS assets, component reference, layout recipes, and JS utilities. Treat it as read-only reference material.
 
@@ -48,6 +49,7 @@ Each extension has a config block near the top of the file. Minimum required cha
 | `rc-swap-offer` | `SOURCE_PRODUCT_ID` and `TARGET_VARIANT_ID` |
 | `rc-subscriptions-snake` | `DISCOUNT_TIERS`, `DISCOUNT_CODES`, `DISCOUNT_PERCENTS` |
 | `rc-referral` | `STORE_IDENTIFIER` and `STOREFRONT_ACCESS_TOKEN` |
+| `rc-punch-card` | `STORE_IDENTIFIER`, `STOREFRONT_ACCESS_TOKEN`, `FLOW_ID`, and `REWARDS` |
 
 Search each file for `// CUSTOMIZE:` and `// BRAND:` comments — they mark every value that's store-specific.
 
@@ -117,7 +119,10 @@ affinity-extensions/
 ├── rc-subscriptions-snake/
 │   ├── rc-subscriptions-snake.js
 │   └── README.md
-└── rc-referral/
-    ├── rc-referral.js
+├── rc-referral/
+│   ├── rc-referral.js
+│   └── README.md
+└── rc-punch-card/
+    ├── rc-punch-card.js
     └── README.md
 ```
