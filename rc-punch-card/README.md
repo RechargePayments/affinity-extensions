@@ -30,7 +30,7 @@ Shows a customer their progress through a rewards punch card: one circle per ord
 | `FLOW_ID` | ID of the rewards flow that contains the punch card. The SDK can't look it up, so you must set it by hand. |
 | `REWARDS` | Wording for each milestone, lowest milestone first. See [Rewards](#rewards). |
 | `BRAND_NAME`, `PROGRAM_TITLE` | Small line above the title, and the title. Leave `PROGRAM_TITLE` empty to use the punch card's name from Recharge. |
-| `LOGO_URL` | URL of a square logo image, shown in a circle. Empty uses the sample logo embedded at the bottom of the file (`SAMPLE_LOGO`). `none` hides the logo. |
+| `LOGO_URL` | URL of a square logo image, shown in a circle. Leave empty for no logo. |
 | `COLORS` | Card background, text, accent (gold), and the text colour used on filled circles. |
 | `CIRCLE_SIZE` | Largest circle diameter in px. Default `88`. Lower it to make the card shorter. |
 | `DISPLAY_FONT`, `DISPLAY_FONT_URL` | Font stack for the title and numbers, and an optional stylesheet URL that loads it. |
@@ -99,6 +99,7 @@ The grid is five columns wide, and three columns when the card is narrower than 
 
 The extension renders nothing, and logs a warning to the console, when:
 
+- `FLOW_ID` is not set to a number
 - the flow has no punch card (`getRewardMilestones` returns `null`)
 - the punch card's status is `draft` or `inactive`
 - either request fails
