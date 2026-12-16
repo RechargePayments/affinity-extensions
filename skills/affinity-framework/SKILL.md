@@ -33,7 +33,7 @@ Use this as the starting skeleton.
 - **Alternative (external `<link>`):** host the files (Shopify theme asset, CDN, etc.) and inject as `<link rel="stylesheet">` with the same ID-guard pattern. Good when multiple extensions share one CSS source.
 
 ```js
-const SDK_URL = 'https://static.rechargecdn.com/assets/storefront/recharge-client-1.81.0.min.js';
+const SDK_URL = 'https://static.rechargecdn.com/assets/storefront/recharge-client-2.12.0.min.js';
 
 const AFF_CSS = `/* full content of assets/aff-framework.css */`;
 

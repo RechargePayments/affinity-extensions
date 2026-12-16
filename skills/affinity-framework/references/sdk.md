@@ -5,7 +5,7 @@ Use when an extension needs to read or mutate customer data (subscriptions, char
 Full SDK reference: https://storefront.getrecharge.com/client/docs/methods/api/overview/
 
 ```js
-const SDK_URL = 'https://static.rechargecdn.com/assets/storefront/recharge-client-1.81.0.min.js';
+const SDK_URL = 'https://static.rechargecdn.com/assets/storefront/recharge-client-2.12.0.min.js';
 ```
 
 The SDK is a UMD bundle — load it as a `<script>` tag (not an ESM import) and access it via `window.recharge`.

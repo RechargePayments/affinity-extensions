@@ -71,84 +71,66 @@ const COPY = {
 
 // ─── SDK + session ───────────────────────────────────────────────────────────
 
-const SDK_READY_TIMEOUT = 4500;
-// Same session namespace as the other Affinity extensions so they share one login.
-const SESSION_PROMISE_KEY = '__RechargePortalExtension2SessionPromiseV3';
+// Same session key as the other Affinity extensions, so a login one of them completed is reused.
 const SESSION_KEY = 'RechargePortalExtension2SessionV3';
 const APP_NAME = 'RechargePortalExtensions2';
 const APP_VERSION = '2.4.3';
 
-const sdkReady = () => !!window.recharge?.rewardMilestones?.getRewardMilestones;
+// True for an SDK new enough to have the reward milestone methods (2.12.0+).
+const sdkReady = sdk => !!sdk?.rewardMilestones?.getRewardMilestones;
 
-function waitFor(check, timeout = SDK_READY_TIMEOUT, interval = 50) {
+// Loads our own copy of the SDK and returns it. We keep the reference instead of reading
+// window.recharge later, because another extension may load an older SDK over it at any time.
+function loadSdk() {
   return new Promise((resolve, reject) => {
-    const startedAt = Date.now();
-    const poll = () => {
-      const value = check();
-      if (value) resolve(value);
-      else if (Date.now() - startedAt >= timeout) reject(new Error('Timed out waiting for the Recharge SDK.'));
-      else window.setTimeout(poll, interval);
-    };
-    poll();
-  });
-}
-
-function loadScriptOnce(src) {
-  return new Promise((resolve, reject) => {
-    const existing = document.querySelector(`script[src="${src}"]`);
-    if (existing) {
-      waitFor(sdkReady).then(resolve).catch(reject);
-      return;
-    }
     const script = document.createElement('script');
-    script.addEventListener('load', resolve, { once: true });
-    script.addEventListener('error', () => reject(new Error(`Unable to load ${src}`)), { once: true });
-    script.src = src;
+    script.addEventListener('load', () => {
+      // window.recharge is still ours here: the load event fires straight after the script runs.
+      if (sdkReady(window.recharge)) resolve(window.recharge);
+      else reject(new Error('The Recharge SDK loaded without reward milestone support.'));
+    }, { once: true });
+    script.addEventListener('error', () => reject(new Error(`Unable to load ${SDK_URL}`)), { once: true });
+    script.src = SDK_URL;
     script.async = true;
     document.head.appendChild(script);
   });
 }
 
-async function initSdk() {
-  await window.recharge.init({
-    storeIdentifier: STORE_IDENTIFIER,
-    storefrontAccessToken: STOREFRONT_ACCESS_TOKEN,
-    appName: APP_NAME,
-    appVersion: APP_VERSION,
-    loginRetryFn: async () => {
-      const session = await window.recharge.auth.loginCustomerPortal();
-      window[SESSION_KEY] = session;
-      return session;
-    },
-  });
-}
+let sdkPromise = null;
 
-async function getSession() {
-  // Let another extension's login finish first, so we don't race it for window.recharge.
-  if (window[SESSION_PROMISE_KEY]) {
-    try { await window[SESSION_PROMISE_KEY]; } catch { /* we log in ourselves below */ }
-  }
-
-  // Another extension (or the portal) may have loaded an SDK older than 2.12.0.
-  // Load the newer one and initialise it; the session from the older one stays valid.
-  if (!sdkReady()) {
-    await loadScriptOnce(SDK_URL);
-    await initSdk();
-  }
-
-  if (window[SESSION_KEY]) return window[SESSION_KEY];
-
-  if (!window[SESSION_PROMISE_KEY]) {
-    window[SESSION_PROMISE_KEY] = (async () => {
-      await initSdk();
-      window[SESSION_KEY] = await window.recharge.auth.loginCustomerPortal();
-      return window[SESSION_KEY];
+// Resolves to an initialised SDK (2.12.0+). Uses the page's SDK when it is new enough, otherwise loads its own.
+function getSdk() {
+  if (!sdkPromise) {
+    sdkPromise = (async () => {
+      const sdk = sdkReady(window.recharge) ? window.recharge : await loadSdk();
+      await sdk.init({
+        storeIdentifier: STORE_IDENTIFIER,
+        storefrontAccessToken: STOREFRONT_ACCESS_TOKEN,
+        appName: APP_NAME,
+        appVersion: APP_VERSION,
+        loginRetryFn: async () => {
+          const session = await sdk.auth.loginCustomerPortal();
+          window[SESSION_KEY] = session;
+          return session;
+        },
+      });
+      return sdk;
     })().catch(error => {
-      window[SESSION_PROMISE_KEY] = null;
+      sdkPromise = null;
       throw error;
     });
   }
-  return window[SESSION_PROMISE_KEY];
+  return sdkPromise;
+}
+
+// Reuses a session another extension has already stored, otherwise logs in with our own SDK.
+// We never wait on another extension's login: one that runs an SDK older than 2.8.0 fails when the
+// portal keeps the login token out of the URL, and its failure must not become ours.
+async function getSession(sdk) {
+  if (window[SESSION_KEY]) return window[SESSION_KEY];
+  const session = await sdk.auth.loginCustomerPortal();
+  if (!window[SESSION_KEY]) window[SESSION_KEY] = session;
+  return session;
 }
 
 // ─── Data model ──────────────────────────────────────────────────────────────
@@ -323,8 +305,8 @@ class PunchCardExtension extends HTMLElement {
       return;
     }
     try {
-      const session = await getSession();
-      const rc = window.recharge;
+      const rc = await getSdk();
+      const session = await getSession(rc);
       const [card, customer] = await Promise.all([
         rc.rewardMilestones.getRewardMilestones(session, FLOW_ID),
         rc.customer.getCustomer(session, { include: ['reward_milestone_progress'] }),

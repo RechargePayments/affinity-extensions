@@ -36,7 +36,7 @@ const PRODUCT_DESCRIPTION   = null; // CUSTOMIZE: override with a string or leav
 const TAG_NAME = 'rc-product-offer';
 
 // ─── Internal constants ───────────────────────────────────────────────────────
-const SDK_URL = 'https://static.rechargecdn.com/assets/storefront/recharge-client-1.81.0.min.js';
+const SDK_URL = 'https://static.rechargecdn.com/assets/storefront/recharge-client-2.12.0.min.js';
 
 const COMPONENT_CSS = `
   rc-product-offer {

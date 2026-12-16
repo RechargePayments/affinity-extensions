@@ -3,7 +3,7 @@ const SDK_READY_TIMEOUT = 4500;
 // Same session namespace as the other Affinity extensions (e.g. rc-cancel-subscription) so they share one login.
 const SESSION_PROMISE_KEY = '__RechargePortalExtension2SessionPromiseV3';
 const SESSION_KEY = 'RechargePortalExtension2SessionV3';
-const SDK_URL = 'https://static.rechargecdn.com/assets/storefront/recharge-client-1.89.0.min.js';
+const SDK_URL = 'https://static.rechargecdn.com/assets/storefront/recharge-client-2.12.0.min.js';
 const STORE_IDENTIFIER = 'YOUR_STORE_IDENTIFIER'; // CUSTOMIZE: Shopify domain, e.g. your-store.myshopify.com
 const STOREFRONT_ACCESS_TOKEN = 'YOUR_STOREFRONT_ACCESS_TOKEN'; // CUSTOMIZE: storefront access token
 const APP_NAME = 'RechargePortalExtensions2';

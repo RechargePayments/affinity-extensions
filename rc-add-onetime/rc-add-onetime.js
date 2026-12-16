@@ -14,7 +14,7 @@ const TW_CSS = ``;
 // customer's next charge, so it's safe to show it on every portal visit.
 const VARIANT_ID = 'YOUR_VARIANT_ID';
 
-const SDK_URL = 'https://static.rechargecdn.com/assets/storefront/recharge-client-1.81.0.min.js';
+const SDK_URL = 'https://static.rechargecdn.com/assets/storefront/recharge-client-2.12.0.min.js';
 
 class AddOnetime extends HTMLElement {
   #session = null;

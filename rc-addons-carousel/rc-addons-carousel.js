@@ -17,7 +17,7 @@ const MAX_QTY = 10;
 
 const TAG_NAME = 'rc-addons-carousel';
 const STEP = CARD_W + CARD_GAP;
-const SDK_URL = 'https://static.rechargecdn.com/assets/storefront/recharge-client-1.81.0.min.js';
+const SDK_URL = 'https://static.rechargecdn.com/assets/storefront/recharge-client-2.12.0.min.js';
 
 const ARROW_PREV = '<path d="M7 1L1 7L7 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>';
 const ARROW_NEXT = '<path d="M1 1L7 7L1 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>';

@@ -19,7 +19,7 @@ const SOURCE_PRODUCT_ID = 'YOUR_SOURCE_PRODUCT_ID';
 // Shopify variant ID to swap the subscription to.
 const TARGET_VARIANT_ID = 'YOUR_TARGET_VARIANT_ID';
 
-const SDK_URL = 'https://static.rechargecdn.com/assets/storefront/recharge-client-1.81.0.min.js';
+const SDK_URL = 'https://static.rechargecdn.com/assets/storefront/recharge-client-2.12.0.min.js';
 
 class SwapOffer extends HTMLElement {
   #session = null;
