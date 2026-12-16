@@ -67,7 +67,7 @@ A milestone with no entry uses `DEFAULT_REWARD`. If you move a milestone in the 
 
 ## How it works
 
-On mount, the extension initializes the Recharge JavaScript SDK and logs the customer in. The session is cached on `window` under the same keys as the other extensions, so extensions on the same page share one login. If the page already has an SDK older than 2.12.0, the extension loads 2.12.0 and keeps the existing session.
+On mount, the extension initializes the Recharge JavaScript SDK and logs the customer in. If the page's SDK is older than 2.12.0, the extension loads its own copy and keeps using that copy, so another extension loading an older SDK later can't replace it. It reuses a session another extension has already stored on `window`, but it never waits on another extension's login: an extension on an SDK older than 2.8.0 can't log in once the portal keeps the login token out of the URL.
 
 It then makes two requests in parallel:
 

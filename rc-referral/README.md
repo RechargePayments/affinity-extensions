@@ -45,7 +45,7 @@ The extension injects a small `#rc-referral-css` stylesheet for the steps timeli
 
 ## How it works
 
-On mount, the extension initializes the Recharge JavaScript SDK (loading version 1.89.0 if the page does not already have a compatible one) and logs the customer in. It then calls `customer.getCustomer(session, { include: ['referral_info'] })`.
+On mount, the extension initializes the Recharge JavaScript SDK (loading version 2.12.0 if the page does not already have a compatible one) and logs the customer in. It then calls `customer.getCustomer(session, { include: ['referral_info'] })`.
 
 The API returns included data under `customer.include`, so the referral link is read from `customer.include.referral_info.referral_url`. The `customer.referral_info.referral_url` path shown in the SDK docs example is also checked.
 

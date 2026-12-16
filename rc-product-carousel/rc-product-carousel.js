@@ -27,7 +27,7 @@ const TABS = [
   { key: 'category3', label: 'Category 3' },
 ];
 
-const SDK_URL = 'https://static.rechargecdn.com/assets/storefront/recharge-client-1.81.0.min.js';
+const SDK_URL = 'https://static.rechargecdn.com/assets/storefront/recharge-client-2.12.0.min.js';
 
 // Item width (200px) + gap (16px)
 const STEP = 216;

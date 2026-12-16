@@ -18,7 +18,7 @@ const DISCOUNT_TIERS    = ['15% off', '25% off', '30% off'];
 const DISCOUNT_CODES    = ['CODE15', 'CODE25', 'CODE30'];  // CUSTOMIZE: your actual discount codes
 const DISCOUNT_PERCENTS = [15, 25, 30];
 
-const RECHARGE_SDK_URL  = 'https://static.rechargecdn.com/assets/storefront/recharge-client-1.81.0.min.js';
+const RECHARGE_SDK_URL  = 'https://static.rechargecdn.com/assets/storefront/recharge-client-2.12.0.min.js';
 const RECHARGE_APP_NAME = TAG_NAME; // matches customElements.define tag name
 
 let rechargeSdkPromise;
